@@ -34,6 +34,7 @@
             this.изделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tabControl = new System.Windows.Forms.TabControl();
+            this.редактироватьИзделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -66,6 +67,8 @@
             // 
             // изделияToolStripMenuItem
             // 
+            this.изделияToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.редактироватьИзделияToolStripMenuItem});
             this.изделияToolStripMenuItem.Name = "изделияToolStripMenuItem";
             this.изделияToolStripMenuItem.Size = new System.Drawing.Size(65, 20);
             this.изделияToolStripMenuItem.Text = "Изделия";
@@ -100,6 +103,13 @@
             this.tabControl.Size = new System.Drawing.Size(769, 404);
             this.tabControl.TabIndex = 0;
             // 
+            // редактироватьИзделияToolStripMenuItem
+            // 
+            this.редактироватьИзделияToolStripMenuItem.Name = "редактироватьИзделияToolStripMenuItem";
+            this.редактироватьИзделияToolStripMenuItem.Size = new System.Drawing.Size(201, 22);
+            this.редактироватьИзделияToolStripMenuItem.Text = "Редактировать изделия";
+            this.редактироватьИзделияToolStripMenuItem.Click += new System.EventHandler(this.редактироватьИзделияToolStripMenuItem_Click);
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -126,6 +136,7 @@
         private System.Windows.Forms.ToolStripMenuItem изделияToolStripMenuItem;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TabControl tabControl;
+        private System.Windows.Forms.ToolStripMenuItem редактироватьИзделияToolStripMenuItem;
     }
 }
 

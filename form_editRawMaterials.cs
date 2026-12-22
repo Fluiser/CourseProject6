@@ -79,8 +79,7 @@ namespace CourseProject6
                 return;
             }
 
-            var existing = VENDOR_dict.FirstOrDefault(x =>
-                string.Equals(x.Value, enteredText, StringComparison.OrdinalIgnoreCase));
+            var existing = VENDOR_dict.FirstOrDefault(x => string.Equals(x.Value, enteredText, StringComparison.OrdinalIgnoreCase));
 
             int vendorId;
             if (existing.Value != null)

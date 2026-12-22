@@ -106,6 +106,8 @@ CREATE TABLE Product (
     sketch_id NVARCHAR(100) NULL,
     width FLOAT NULL,
     height FLOAT NULL,
+    description NVARCHAR(MAX),
+    
     STATE_TYPE_ID INT NOT NULL DEFAULT 0,
     DUTY_ROSTER_TYPE_ID INT NULL,
 
@@ -142,7 +144,7 @@ CREATE NONCLUSTERED INDEX IX_Raw_material_name
 GO
 
 
-CREATE VIEW View_Raw_material AS
+CREATE OR ALTER VIEW View_Raw_material AS
 SELECT
     rm._id AS id,
     rm.name_material AS name,
@@ -156,12 +158,13 @@ LEFT JOIN VENDOR_CODE vc ON rm.VENDOR_CODE_ID = vc._id;
 GO
 
 
-CREATE VIEW View_Product AS
+CREATE OR ALTER VIEW View_Product AS
 SELECT
     p._id AS productId,
     p.sketch_id AS sketchId,
     p.width AS width,
     p.height AS height,
+	p.description as description,
     st.name_type AS status,
     drt.name_type AS dutyRoster,
     pc._id AS componentId,

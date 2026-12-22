@@ -1238,6 +1238,8 @@ namespace CourseProject6 {
             
             private global::System.Data.DataColumn columnDUTY_ROSTER_TYPE_ID;
             
+            private global::System.Data.DataColumn columndescription;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public ProductDataTable() {
@@ -1321,6 +1323,14 @@ namespace CourseProject6 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn descriptionColumn {
+                get {
+                    return this.columndescription;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1356,7 +1366,7 @@ namespace CourseProject6 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public ProductRow AddProductRow(string sketch_id, double width, double height, STATE_TYPERow parentSTATE_TYPERowByFK_Product_state_type, DUTY_ROSTER_TYPERow parentDUTY_ROSTER_TYPERowByFK_Product_duty_roster_type) {
+            public ProductRow AddProductRow(string sketch_id, double width, double height, STATE_TYPERow parentSTATE_TYPERowByFK_Product_state_type, DUTY_ROSTER_TYPERow parentDUTY_ROSTER_TYPERowByFK_Product_duty_roster_type, string description) {
                 ProductRow rowProductRow = ((ProductRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -1364,7 +1374,8 @@ namespace CourseProject6 {
                         width,
                         height,
                         null,
-                        null};
+                        null,
+                        description};
                 if ((parentSTATE_TYPERowByFK_Product_state_type != null)) {
                     columnValuesArray[4] = parentSTATE_TYPERowByFK_Product_state_type[0];
                 }
@@ -1406,6 +1417,7 @@ namespace CourseProject6 {
                 this.columnheight = base.Columns["height"];
                 this.columnSTATE_TYPE_ID = base.Columns["STATE_TYPE_ID"];
                 this.columnDUTY_ROSTER_TYPE_ID = base.Columns["DUTY_ROSTER_TYPE_ID"];
+                this.columndescription = base.Columns["description"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1423,6 +1435,8 @@ namespace CourseProject6 {
                 base.Columns.Add(this.columnSTATE_TYPE_ID);
                 this.columnDUTY_ROSTER_TYPE_ID = new global::System.Data.DataColumn("DUTY_ROSTER_TYPE_ID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDUTY_ROSTER_TYPE_ID);
+                this.columndescription = new global::System.Data.DataColumn("description", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columndescription);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.column_id}, true));
                 this.column_id.AutoIncrement = true;
@@ -1433,6 +1447,7 @@ namespace CourseProject6 {
                 this.column_id.Unique = true;
                 this.columnsketch_id.MaxLength = 100;
                 this.columnSTATE_TYPE_ID.AllowDBNull = false;
+                this.columndescription.MaxLength = 2147483647;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4392,6 +4407,22 @@ namespace CourseProject6 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public string description {
+                get {
+                    try {
+                        return ((string)(this[this.tableProduct.descriptionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("Значение для столбца \'description\' в таблице \'Product\' равно DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableProduct.descriptionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public DUTY_ROSTER_TYPERow DUTY_ROSTER_TYPERow {
                 get {
                     return ((DUTY_ROSTER_TYPERow)(this.GetParentRow(this.Table.ParentRelations["FK_Product_duty_roster_type"])));
@@ -4458,6 +4489,18 @@ namespace CourseProject6 {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public void SetDUTY_ROSTER_TYPE_IDNull() {
                 this[this.tableProduct.DUTY_ROSTER_TYPE_IDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsdescriptionNull() {
+                return this.IsNull(this.tableProduct.descriptionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetdescriptionNull() {
+                this[this.tableProduct.descriptionColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6621,10 +6664,11 @@ namespace CourseProject6.warehouseDataSetTableAdapters {
             tableMapping.ColumnMappings.Add("height", "height");
             tableMapping.ColumnMappings.Add("STATE_TYPE_ID", "STATE_TYPE_ID");
             tableMapping.ColumnMappings.Add("DUTY_ROSTER_TYPE_ID", "DUTY_ROSTER_TYPE_ID");
+            tableMapping.ColumnMappings.Add("description", "description");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[Product] WHERE (([_id] = @Original__id) AND ((@IsNull_sketch_id = 1 AND [sketch_id] IS NULL) OR ([sketch_id] = @Original_sketch_id)) AND ((@IsNull_width = 1 AND [width] IS NULL) OR ([width] = @Original_width)) AND ((@IsNull_height = 1 AND [height] IS NULL) OR ([height] = @Original_height)) AND ([STATE_TYPE_ID] = @Original_STATE_TYPE_ID) AND ((@IsNull_DUTY_ROSTER_TYPE_ID = 1 AND [DUTY_ROSTER_TYPE_ID] IS NULL) OR ([DUTY_ROSTER_TYPE_ID] = @Original_DUTY_ROSTER_TYPE_ID)))";
+            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [Product] WHERE (([_id] = @Original__id) AND ((@IsNull_sketch_id = 1 AND [sketch_id] IS NULL) OR ([sketch_id] = @Original_sketch_id)) AND ((@IsNull_width = 1 AND [width] IS NULL) OR ([width] = @Original_width)) AND ((@IsNull_height = 1 AND [height] IS NULL) OR ([height] = @Original_height)) AND ([STATE_TYPE_ID] = @Original_STATE_TYPE_ID) AND ((@IsNull_DUTY_ROSTER_TYPE_ID = 1 AND [DUTY_ROSTER_TYPE_ID] IS NULL) OR ([DUTY_ROSTER_TYPE_ID] = @Original_DUTY_ROSTER_TYPE_ID)))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original__id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_sketch_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "sketch_id", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -6638,24 +6682,26 @@ namespace CourseProject6.warehouseDataSetTableAdapters {
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DUTY_ROSTER_TYPE_ID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DUTY_ROSTER_TYPE_ID", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[Product] ([sketch_id], [width], [height], [STATE_TYPE_ID], [DUTY_ROSTER_TYPE_ID]) VALUES (@sketch_id, @width, @height, @STATE_TYPE_ID, @DUTY_ROSTER_TYPE_ID);
-SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Product WHERE (_id = SCOPE_IDENTITY())";
+            this._adapter.InsertCommand.CommandText = @"INSERT INTO [Product] ([sketch_id], [width], [height], [STATE_TYPE_ID], [DUTY_ROSTER_TYPE_ID], [description]) VALUES (@sketch_id, @width, @height, @STATE_TYPE_ID, @DUTY_ROSTER_TYPE_ID, @description);
+SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID, description FROM Product WHERE (_id = SCOPE_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@sketch_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "sketch_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@width", global::System.Data.SqlDbType.Float, 0, global::System.Data.ParameterDirection.Input, 0, 0, "width", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@height", global::System.Data.SqlDbType.Float, 0, global::System.Data.ParameterDirection.Input, 0, 0, "height", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@STATE_TYPE_ID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "STATE_TYPE_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DUTY_ROSTER_TYPE_ID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DUTY_ROSTER_TYPE_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@description", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "description", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[Product] SET [sketch_id] = @sketch_id, [width] = @width, [height] = @height, [STATE_TYPE_ID] = @STATE_TYPE_ID, [DUTY_ROSTER_TYPE_ID] = @DUTY_ROSTER_TYPE_ID WHERE (([_id] = @Original__id) AND ((@IsNull_sketch_id = 1 AND [sketch_id] IS NULL) OR ([sketch_id] = @Original_sketch_id)) AND ((@IsNull_width = 1 AND [width] IS NULL) OR ([width] = @Original_width)) AND ((@IsNull_height = 1 AND [height] IS NULL) OR ([height] = @Original_height)) AND ([STATE_TYPE_ID] = @Original_STATE_TYPE_ID) AND ((@IsNull_DUTY_ROSTER_TYPE_ID = 1 AND [DUTY_ROSTER_TYPE_ID] IS NULL) OR ([DUTY_ROSTER_TYPE_ID] = @Original_DUTY_ROSTER_TYPE_ID)));
-SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Product WHERE (_id = @_id)";
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [Product] SET [sketch_id] = @sketch_id, [width] = @width, [height] = @height, [STATE_TYPE_ID] = @STATE_TYPE_ID, [DUTY_ROSTER_TYPE_ID] = @DUTY_ROSTER_TYPE_ID, [description] = @description WHERE (([_id] = @Original__id) AND ((@IsNull_sketch_id = 1 AND [sketch_id] IS NULL) OR ([sketch_id] = @Original_sketch_id)) AND ((@IsNull_width = 1 AND [width] IS NULL) OR ([width] = @Original_width)) AND ((@IsNull_height = 1 AND [height] IS NULL) OR ([height] = @Original_height)) AND ([STATE_TYPE_ID] = @Original_STATE_TYPE_ID) AND ((@IsNull_DUTY_ROSTER_TYPE_ID = 1 AND [DUTY_ROSTER_TYPE_ID] IS NULL) OR ([DUTY_ROSTER_TYPE_ID] = @Original_DUTY_ROSTER_TYPE_ID)));
+SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID, description FROM Product WHERE (_id = @_id)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@sketch_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "sketch_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@width", global::System.Data.SqlDbType.Float, 0, global::System.Data.ParameterDirection.Input, 0, 0, "width", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@height", global::System.Data.SqlDbType.Float, 0, global::System.Data.ParameterDirection.Input, 0, 0, "height", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@STATE_TYPE_ID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "STATE_TYPE_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DUTY_ROSTER_TYPE_ID", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DUTY_ROSTER_TYPE_ID", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@description", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "description", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original__id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_sketch_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "sketch_id", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_sketch_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "sketch_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -6682,8 +6728,8 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT [_id], sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM d" +
-                "bo.Product";
+            this._commandCollection[0].CommandText = "SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID, descrip" +
+                "tion FROM Product";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -6799,7 +6845,7 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID) {
+        public virtual int Insert(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID, string description) {
             if ((sketch_id == null)) {
                 this.Adapter.InsertCommand.Parameters[0].Value = global::System.DBNull.Value;
             }
@@ -6825,6 +6871,12 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
             else {
                 this.Adapter.InsertCommand.Parameters[4].Value = global::System.DBNull.Value;
             }
+            if ((description == null)) {
+                this.Adapter.InsertCommand.Parameters[5].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[5].Value = ((string)(description));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -6845,7 +6897,7 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID, int Original__id, string Original_sketch_id, global::System.Nullable<double> Original_width, global::System.Nullable<double> Original_height, int Original_STATE_TYPE_ID, global::System.Nullable<int> Original_DUTY_ROSTER_TYPE_ID, int _id) {
+        public virtual int Update(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID, string description, int Original__id, string Original_sketch_id, global::System.Nullable<double> Original_width, global::System.Nullable<double> Original_height, int Original_STATE_TYPE_ID, global::System.Nullable<int> Original_DUTY_ROSTER_TYPE_ID, int _id) {
             if ((sketch_id == null)) {
                 this.Adapter.UpdateCommand.Parameters[0].Value = global::System.DBNull.Value;
             }
@@ -6871,41 +6923,47 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
             else {
                 this.Adapter.UpdateCommand.Parameters[4].Value = global::System.DBNull.Value;
             }
-            this.Adapter.UpdateCommand.Parameters[5].Value = ((int)(Original__id));
-            if ((Original_sketch_id == null)) {
-                this.Adapter.UpdateCommand.Parameters[6].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[7].Value = global::System.DBNull.Value;
+            if ((description == null)) {
+                this.Adapter.UpdateCommand.Parameters[5].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[6].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(Original_sketch_id));
+                this.Adapter.UpdateCommand.Parameters[5].Value = ((string)(description));
+            }
+            this.Adapter.UpdateCommand.Parameters[6].Value = ((int)(Original__id));
+            if ((Original_sketch_id == null)) {
+                this.Adapter.UpdateCommand.Parameters[7].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[8].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[7].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((string)(Original_sketch_id));
             }
             if ((Original_width.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[9].Value = ((double)(Original_width.Value));
+                this.Adapter.UpdateCommand.Parameters[9].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[10].Value = ((double)(Original_width.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[8].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[9].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[9].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[10].Value = global::System.DBNull.Value;
             }
             if ((Original_height.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[10].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[11].Value = ((double)(Original_height.Value));
+                this.Adapter.UpdateCommand.Parameters[11].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[12].Value = ((double)(Original_height.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[10].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[11].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[11].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[12].Value = global::System.DBNull.Value;
             }
-            this.Adapter.UpdateCommand.Parameters[12].Value = ((int)(Original_STATE_TYPE_ID));
+            this.Adapter.UpdateCommand.Parameters[13].Value = ((int)(Original_STATE_TYPE_ID));
             if ((Original_DUTY_ROSTER_TYPE_ID.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[13].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[14].Value = ((int)(Original_DUTY_ROSTER_TYPE_ID.Value));
+                this.Adapter.UpdateCommand.Parameters[14].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[15].Value = ((int)(Original_DUTY_ROSTER_TYPE_ID.Value));
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[13].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[14].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[14].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[15].Value = global::System.DBNull.Value;
             }
-            this.Adapter.UpdateCommand.Parameters[15].Value = ((int)(_id));
+            this.Adapter.UpdateCommand.Parameters[16].Value = ((int)(_id));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -6926,8 +6984,8 @@ SELECT _id, sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID FROM Pr
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID, int Original__id, string Original_sketch_id, global::System.Nullable<double> Original_width, global::System.Nullable<double> Original_height, int Original_STATE_TYPE_ID, global::System.Nullable<int> Original_DUTY_ROSTER_TYPE_ID) {
-            return this.Update(sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID, Original__id, Original_sketch_id, Original_width, Original_height, Original_STATE_TYPE_ID, Original_DUTY_ROSTER_TYPE_ID, Original__id);
+        public virtual int Update(string sketch_id, global::System.Nullable<double> width, global::System.Nullable<double> height, int STATE_TYPE_ID, global::System.Nullable<int> DUTY_ROSTER_TYPE_ID, string description, int Original__id, string Original_sketch_id, global::System.Nullable<double> Original_width, global::System.Nullable<double> Original_height, int Original_STATE_TYPE_ID, global::System.Nullable<int> Original_DUTY_ROSTER_TYPE_ID) {
+            return this.Update(sketch_id, width, height, STATE_TYPE_ID, DUTY_ROSTER_TYPE_ID, description, Original__id, Original_sketch_id, Original_width, Original_height, Original_STATE_TYPE_ID, Original_DUTY_ROSTER_TYPE_ID, Original__id);
         }
     }
     
