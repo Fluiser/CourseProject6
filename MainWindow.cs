@@ -101,6 +101,28 @@ namespace CourseProject6
             f.Show();
         }
 
+        private void логСобытийToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (selectTabIfOpen<form_logsView>()) return;
+
+            form_logsView f = new form_logsView();
+            f.TopLevel = false;
+            f.FormBorderStyle = FormBorderStyle.None;
+            f.Dock = DockStyle.Fill;
+
+            TabPage tabPage = new TabPage("Лог событий");
+            tabPage.Controls.Add(f);
+            tabControl.TabPages.Add(tabPage);
+
+            f.Show();
+        }
+
+        private void сменитьПарольToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var f = new form_changePassword();
+            f.ShowDialog();
+        }
+
         //GUI 
         private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
         {
@@ -143,5 +165,7 @@ namespace CourseProject6
                 }
             }
         }
+
+
     }
 }

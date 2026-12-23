@@ -35,6 +35,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -46,6 +47,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="form_authDB.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_authDB.Designer.cs">
+      <DependentUpon>form_authDB.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form_changePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_changePassword.Designer.cs">
+      <DependentUpon>form_changePassword.cs</DependentUpon>
+    </Compile>
     <Compile Include="form_editBitmask.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -70,6 +83,12 @@
     <Compile Include="form_editRawMaterials.Designer.cs">
       <DependentUpon>form_editRawMaterials.cs</DependentUpon>
     </Compile>
+    <Compile Include="form_logsView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_logsView.Designer.cs">
+      <DependentUpon>form_logsView.cs</DependentUpon>
+    </Compile>
     <Compile Include="form_treeViewProducts.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -92,6 +111,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>warehouseDataSet.xsd</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="form_authDB.resx">
+      <DependentUpon>form_authDB.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form_changePassword.resx">
+      <DependentUpon>form_changePassword.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="form_editBitmask.resx">
       <DependentUpon>form_editBitmask.cs</DependentUpon>
     </EmbeddedResource>
@@ -103,6 +128,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="form_editRawMaterials.resx">
       <DependentUpon>form_editRawMaterials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form_logsView.resx">
+      <DependentUpon>form_logsView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="form_treeViewProducts.resx">
       <DependentUpon>form_treeViewProducts.cs</DependentUpon>

@@ -16,6 +16,18 @@ namespace CourseProject6
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            var form = new form_authDB();
+            string[] auth = form.ShowDialog();
+
+            if(auth == null)
+            {
+                return;
+            }
+
+            Properties.Settings.Default["warehouseConnectionString"] = $"Data Source=MSSQLSERVER_warehouse;Initial Catalog=warehouse;Persist Security Info=True;User ID={auth[0]};Password={auth[1]};TrustServerCertificate=True";
+
+
             Application.Run(new MainWindow());
         }
     }
