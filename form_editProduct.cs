@@ -13,6 +13,7 @@ namespace CourseProject6
 {
     public partial class form_editProduct : Form
     {
+        int? targetProductId = null;
         bool isSelectingProduct = false;
         Dictionary<int, string> state_dict = new Dictionary<int, string>();
         Dictionary<int, string> duty_dict = new Dictionary<int, string>();
@@ -46,8 +47,23 @@ namespace CourseProject6
             // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.View_Product". При необходимости она может быть перемещена или удалена.
             this.view_ProductTableAdapter.Fill(this.warehouseDataSet.View_Product);
 
+            if(targetProductId != null)
+            {
+                int pos = productBindingSource.Find("_id", targetProductId);
+                if (pos >= 0)
+                {
+                    productBindingSource.Position = pos; 
+                    productDataGridView.Rows[pos].Selected = true;
+                    productDataGridView.FirstDisplayedScrollingRowIndex = pos;
+                }
+            }
         }
 
+        public void ShowDialog(int id)
+        {
+            targetProductId = id;
+            base.ShowDialog();
+        }
         public new int ShowDialog()
         {
             isSelectingProduct = true;

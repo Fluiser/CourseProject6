@@ -33,9 +33,11 @@
             this.редактироватьСкладToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.изделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.редактироватьИзделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.редактКомпонентыИзделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tabControl = new System.Windows.Forms.TabControl();
-            this.редактКомпонентыИзделияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.представленияToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.изделиякомпонентыToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -44,7 +46,8 @@
             // 
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.материалыToolStripMenuItem,
-            this.изделияToolStripMenuItem});
+            this.изделияToolStripMenuItem,
+            this.представленияToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(800, 24);
@@ -82,6 +85,13 @@
             this.редактироватьИзделияToolStripMenuItem.Text = "Редактировать изделия";
             this.редактироватьИзделияToolStripMenuItem.Click += new System.EventHandler(this.редактироватьИзделияToolStripMenuItem_Click);
             // 
+            // редактКомпонентыИзделияToolStripMenuItem
+            // 
+            this.редактКомпонентыИзделияToolStripMenuItem.Name = "редактКомпонентыИзделияToolStripMenuItem";
+            this.редактКомпонентыИзделияToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
+            this.редактКомпонентыИзделияToolStripMenuItem.Text = "Редакт. компоненты изделия";
+            this.редактКомпонентыИзделияToolStripMenuItem.Click += new System.EventHandler(this.редактКомпонентыИзделияToolStripMenuItem_Click);
+            // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -112,12 +122,20 @@
             this.tabControl.Size = new System.Drawing.Size(769, 404);
             this.tabControl.TabIndex = 0;
             // 
-            // редактКомпонентыИзделияToolStripMenuItem
+            // представленияToolStripMenuItem
             // 
-            this.редактКомпонентыИзделияToolStripMenuItem.Name = "редактКомпонентыИзделияToolStripMenuItem";
-            this.редактКомпонентыИзделияToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-            this.редактКомпонентыИзделияToolStripMenuItem.Text = "Редакт. компоненты изделия";
-            this.редактКомпонентыИзделияToolStripMenuItem.Click += new System.EventHandler(this.редактКомпонентыИзделияToolStripMenuItem_Click);
+            this.представленияToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.изделиякомпонентыToolStripMenuItem});
+            this.представленияToolStripMenuItem.Name = "представленияToolStripMenuItem";
+            this.представленияToolStripMenuItem.Size = new System.Drawing.Size(103, 20);
+            this.представленияToolStripMenuItem.Text = "Представления";
+            // 
+            // изделиякомпонентыToolStripMenuItem
+            // 
+            this.изделиякомпонентыToolStripMenuItem.Name = "изделиякомпонентыToolStripMenuItem";
+            this.изделиякомпонентыToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
+            this.изделиякомпонентыToolStripMenuItem.Text = "Изделия-компоненты";
+            this.изделиякомпонентыToolStripMenuItem.Click += new System.EventHandler(this.изделиякомпонентыToolStripMenuItem_Click);
             // 
             // MainWindow
             // 
@@ -147,6 +165,8 @@
         private System.Windows.Forms.TabControl tabControl;
         private System.Windows.Forms.ToolStripMenuItem редактироватьИзделияToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem редактКомпонентыИзделияToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem представленияToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem изделиякомпонентыToolStripMenuItem;
     }
 }
 

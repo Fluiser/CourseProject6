@@ -85,6 +85,22 @@ namespace CourseProject6
             f.Show();
         }
 
+        private void изделиякомпонентыToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (selectTabIfOpen<form_treeViewProducts>()) return;
+
+            form_treeViewProducts f = new form_treeViewProducts();
+            f.TopLevel = false;
+            f.FormBorderStyle = FormBorderStyle.None;
+            f.Dock = DockStyle.Fill;
+
+            TabPage tabPage = new TabPage("Древовидный вид изделий и компонентов");
+            tabPage.Controls.Add(f);
+            tabControl.TabPages.Add(tabPage);
+
+            f.Show();
+        }
+
         //GUI 
         private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
         {

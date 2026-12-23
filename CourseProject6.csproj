@@ -70,6 +70,12 @@
     <Compile Include="form_editRawMaterials.Designer.cs">
       <DependentUpon>form_editRawMaterials.cs</DependentUpon>
     </Compile>
+    <Compile Include="form_treeViewProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_treeViewProducts.Designer.cs">
+      <DependentUpon>form_treeViewProducts.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainWindow.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -97,6 +103,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="form_editRawMaterials.resx">
       <DependentUpon>form_editRawMaterials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form_treeViewProducts.resx">
+      <DependentUpon>form_treeViewProducts.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainWindow.resx">
       <DependentUpon>MainWindow.cs</DependentUpon>

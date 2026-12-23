@@ -14,6 +14,8 @@ namespace CourseProject6
 {
     public partial class form_editComponents_product : Form
     {
+
+        int? targetId = null;
         Dictionary<int, string> material_type_dict = new Dictionary<int, string>();
         Dictionary<int, string> QUANTITY_dict = new Dictionary<int, string>();
         Dictionary<int, string> PRINTOUT_dict = new Dictionary<int, string>();
@@ -61,6 +63,14 @@ namespace CourseProject6
         {
             // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.Product_components". При необходимости она может быть перемещена или удалена.
             this.product_componentsTableAdapter.Fill(this.warehouseDataSet.Product_components);
+
+            int pos = product_componentsBindingSource.Find("_id", targetId);
+            if (pos >= 0)
+            {
+                product_componentsBindingSource.Position = pos; // переводит курсор и выделение на нужную строку
+                product_componentsDataGridView.Rows[pos].Selected = true;
+                product_componentsDataGridView.FirstDisplayedScrollingRowIndex = pos; // прокручивает таблицу к строке
+            }
         }
 
         void validateAllRows()
@@ -95,6 +105,11 @@ namespace CourseProject6
             row["QUANTITY_TYPE_ID"] = 0;
         }
 
+        public void ShowDialog(int id)
+        {
+            targetId = id;
+            base.ShowDialog();
+        }
         private void product_componentsDataGridView_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             if (product_componentsDataGridView.SelectedCells.Count < 1) return;
