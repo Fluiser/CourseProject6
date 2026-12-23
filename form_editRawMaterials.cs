@@ -48,8 +48,6 @@ namespace CourseProject6
         {
             // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.Raw_material". При необходимости она может быть перемещена или удалена.
             this.raw_materialTableAdapter.Fill(this.warehouseDataSet.Raw_material);
-            // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.Raw_material". При необходимости она может быть перемещена или удалена.
-            this.raw_materialTableAdapter.Fill(this.warehouseDataSet.Raw_material);
             // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.View_Raw_material". При необходимости она может быть перемещена или удалена.
             this.view_Raw_materialTableAdapter.Fill(this.warehouseDataSet.View_Raw_material);
 

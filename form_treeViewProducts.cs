@@ -35,10 +35,6 @@ namespace CourseProject6
             rerender();
         }
 
-        private void productBindingNavigatorSaveItem_Click(object sender, EventArgs e)
-        {
-        }
-
         void rerender()
         {
             treeView1.BeginUpdate();
