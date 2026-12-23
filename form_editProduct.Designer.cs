@@ -222,6 +222,7 @@
             this.productDataGridView.Size = new System.Drawing.Size(821, 410);
             this.productDataGridView.TabIndex = 1;
             this.productDataGridView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.productDataGridView_CellContentClick);
+            this.productDataGridView.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.productDataGridView_MouseDoubleClick);
             // 
             // dataGridViewTextBoxColumn1
             // 

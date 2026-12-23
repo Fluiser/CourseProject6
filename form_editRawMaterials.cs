@@ -104,10 +104,9 @@ namespace CourseProject6
             {
                 var row = raw_materialDataGridView.Rows[i];
 
-                if (row.IsNewRow) continue;
-
                 if (IsEmpty(row.Cells[1].Value))
                 {
+                    if (row.IsNewRow) continue;
                     raw_materialDataGridView.Rows.RemoveAt(i);
                     continue;
                 }

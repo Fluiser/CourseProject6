@@ -53,8 +53,10 @@ namespace CourseProject6
             isSelectingProduct = true;
 
             base.ShowDialog();
-            if (productDataGridView.SelectedRows.Count < 1) return -1;
-            return int.Parse((string)productDataGridView.SelectedRows[0].Cells["_id"].Value);
+            if (productDataGridView.SelectedCells.Count < 1) return 0;
+            var row = productDataGridView.Rows[productDataGridView.SelectedCells[0].RowIndex];
+            var str = row.Cells[0].Value.ToString();
+            return int.Parse(str);
         }
 
         void validateAllRows()
@@ -94,6 +96,12 @@ namespace CourseProject6
         private void productDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if(isSelectingProduct)
+                this.Close();
+        }
+
+        private void productDataGridView_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (isSelectingProduct)
                 this.Close();
         }
     }

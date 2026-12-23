@@ -69,6 +69,21 @@ namespace CourseProject6
             f.Show();
         }
 
+        private void редактКомпонентыИзделияToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (selectTabIfOpen<form_editComponents_product>()) return;
+
+            form_editComponents_product f = new form_editComponents_product();
+            f.TopLevel = false;
+            f.FormBorderStyle = FormBorderStyle.None;
+            f.Dock = DockStyle.Fill;
+
+            TabPage tabPage = new TabPage("Редактирование компонентов");
+            tabPage.Controls.Add(f);
+            tabControl.TabPages.Add(tabPage);
+
+            f.Show();
+        }
 
         //GUI 
         private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
@@ -112,7 +127,5 @@ namespace CourseProject6
                 }
             }
         }
-
-
     }
 }

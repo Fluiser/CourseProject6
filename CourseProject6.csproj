@@ -46,6 +46,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="form_editBitmask.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_editBitmask.Designer.cs">
+      <DependentUpon>form_editBitmask.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form_editComponents_product.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form_editComponents_product.Designer.cs">
+      <DependentUpon>form_editComponents_product.cs</DependentUpon>
+    </Compile>
     <Compile Include="form_editProduct.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,6 +86,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>warehouseDataSet.xsd</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="form_editBitmask.resx">
+      <DependentUpon>form_editBitmask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form_editComponents_product.resx">
+      <DependentUpon>form_editComponents_product.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="form_editProduct.resx">
       <DependentUpon>form_editProduct.cs</DependentUpon>
     </EmbeddedResource>
