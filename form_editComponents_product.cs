@@ -24,6 +24,8 @@ namespace CourseProject6
         {
             InitializeComponent();
 
+            bindingNavigatorDeleteItem.Enabled = permissionsDB.isAdmin();
+
             MATERIAL_TYPETableAdapter mad = new MATERIAL_TYPETableAdapter();
             foreach (var m in mad.GetData())
                 material_type_dict.Add(m._id, m.name_type);
@@ -122,7 +124,12 @@ namespace CourseProject6
                 case 1: // product id
                     {
                         var selectProduct = new form_editProduct();
-                        row.Cells[1].Value = selectProduct.ShowDialog();
+                        int idxSelected = selectProduct.ShowDialog();
+                        if (idxSelected > 0)
+                        {
+                            product_componentsDataGridView.EndEdit();
+                            row.Cells[1].Value = idxSelected;
+                        }
                     } break;
                 case 10: // printout
                     {

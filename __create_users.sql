@@ -59,6 +59,7 @@ GO
 GRANT INSERT, UPDATE ON dbo.Raw_material TO [role_user];
 GRANT INSERT, UPDATE ON dbo.Product TO [role_user];
 GRANT INSERT, UPDATE ON dbo.Product_components TO [role_user];
+GRANT INSERT, UPDATE ON dbo.VENDOR_CODE TO [role_user];
 DENY DELETE ON dbo.Raw_material TO [role_user];
 DENY DELETE ON dbo.Product TO [role_user];
 DENY DELETE ON dbo.Product_components TO [role_user];
@@ -66,10 +67,12 @@ DENY DELETE ON dbo.Product_components TO [role_user];
 GRANT INSERT, UPDATE, DELETE ON dbo.Raw_material TO [role_admin];
 GRANT INSERT, UPDATE, DELETE ON dbo.Product TO [role_admin];
 GRANT INSERT, UPDATE, DELETE ON dbo.Product_components TO [role_admin];
+GRANT INSERT, UPDATE ON dbo.VENDOR_CODE TO [role_admin];
 
 GRANT INSERT, UPDATE ON dbo.Raw_material TO [role_developer];
 GRANT INSERT, UPDATE ON dbo.Product TO [role_developer];
 GRANT INSERT, UPDATE ON dbo.Product_components TO [role_developer];
+GRANT INSERT, UPDATE ON dbo.VENDOR_CODE TO [role_developer];
 GO
 
 GRANT SELECT ON dbo.Logs TO [role_user], [role_admin], [role_developer];

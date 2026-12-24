@@ -20,6 +20,8 @@ namespace CourseProject6
         {
             InitializeComponent();
 
+            bindingNavigatorDeleteItem.Enabled = permissionsDB.isAdmin();
+
             QUANTITY_TYPETableAdapter adapter = new QUANTITY_TYPETableAdapter();
             foreach(var q in adapter.GetData().ToList())
             {

@@ -24,9 +24,15 @@ namespace CourseProject6
             {
                 return;
             }
-
             Properties.Settings.Default["warehouseConnectionString"] = $"Data Source=MSSQLSERVER_warehouse;Initial Catalog=warehouse;Persist Security Info=True;User ID={auth[0]};Password={auth[1]};TrustServerCertificate=True";
 
+            permissionsDB.init();
+
+            if(!permissionsDB.isUser())
+            {
+                MessageBox.Show("Что-то не так... У Вас нет прав пользователя.");
+                return;
+            }
 
             Application.Run(new MainWindow());
         }

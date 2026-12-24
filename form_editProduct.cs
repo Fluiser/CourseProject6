@@ -15,12 +15,15 @@ namespace CourseProject6
     {
         int? targetProductId = null;
         bool isSelectingProduct = false;
+        bool isSelected = false;
         Dictionary<int, string> state_dict = new Dictionary<int, string>();
         Dictionary<int, string> duty_dict = new Dictionary<int, string>();
 
         public form_editProduct()
         {
             InitializeComponent();
+
+            bindingNavigatorDeleteItem.Enabled = permissionsDB.isAdmin();
 
             STATE_TYPETableAdapter sadapter = new STATE_TYPETableAdapter();
             DUTY_ROSTER_TYPETableAdapter dadapter = new DUTY_ROSTER_TYPETableAdapter();
@@ -67,9 +70,11 @@ namespace CourseProject6
         public new int ShowDialog()
         {
             isSelectingProduct = true;
-
             base.ShowDialog();
-            if (productDataGridView.SelectedCells.Count < 1) return 0;
+
+            if (productDataGridView.SelectedCells.Count < 1 || !isSelected) return 0;
+
+
             var row = productDataGridView.Rows[productDataGridView.SelectedCells[0].RowIndex];
             var str = row.Cells[0].Value.ToString();
             return int.Parse(str);
@@ -111,12 +116,14 @@ namespace CourseProject6
 
         private void productDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if(isSelectingProduct)
+            isSelected = true;
+            if (isSelectingProduct)
                 this.Close();
         }
 
         private void productDataGridView_MouseDoubleClick(object sender, MouseEventArgs e)
         {
+            isSelected = true;
             if (isSelectingProduct)
                 this.Close();
         }
