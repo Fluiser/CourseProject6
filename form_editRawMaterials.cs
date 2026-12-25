@@ -89,7 +89,7 @@ namespace CourseProject6
             else
             {
                 VENDOR_CODETableAdapter adapter = new VENDOR_CODETableAdapter();
-                vendorId = adapter.InsertAndGetId(enteredText);
+                vendorId = Convert.ToInt32(adapter.InsertAndGetId(enteredText));
                 VENDOR_dict[vendorId] = enteredText;
             }
             e.Value = vendorId;

@@ -9604,7 +9604,7 @@ SELECT _bitcode, name_type FROM TYPE_PRINTOUT_GLOSSARY WHERE (_bitcode = @_bitco
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, false)]
-        public virtual int InsertAndGetId(string VENDOR_NAME) {
+        public virtual object InsertAndGetId(string VENDOR_NAME) {
             global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[1];
             if ((VENDOR_NAME == null)) {
                 throw new global::System.ArgumentNullException("VENDOR_NAME");
@@ -9617,16 +9617,22 @@ SELECT _bitcode, name_type FROM TYPE_PRINTOUT_GLOSSARY WHERE (_bitcode = @_bitco
                         != global::System.Data.ConnectionState.Open)) {
                 command.Connection.Open();
             }
-            int returnValue;
+            object returnValue;
             try {
-                returnValue = command.ExecuteNonQuery();
+                returnValue = command.ExecuteScalar();
             }
             finally {
                 if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
                     command.Connection.Close();
                 }
             }
-            return returnValue;
+            if (((returnValue == null) 
+                        || (returnValue.GetType() == typeof(global::System.DBNull)))) {
+                return null;
+            }
+            else {
+                return ((object)(returnValue));
+            }
         }
     }
     
