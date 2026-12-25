@@ -24,7 +24,7 @@ namespace CourseProject6
             {
                 return;
             }
-            Properties.Settings.Default["warehouseConnectionString"] = $"Data Source=MSSQLSERVER_warehouse;Initial Catalog=warehouse;Persist Security Info=True;User ID={auth[0]};Password={auth[1]};TrustServerCertificate=True";
+            Properties.Settings.Default["warehouseConnectionString"] = $"Data Source={auth[2]};Initial Catalog={auth[3]};Persist Security Info=True;User ID={auth[0]};Password={auth[1]};TrustServerCertificate=True";
 
             permissionsDB.init();
 

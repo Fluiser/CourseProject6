@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using System.Security.Cryptography;
+using System.Data.Common;
 
 namespace CourseProject6
 {
@@ -34,12 +35,12 @@ namespace CourseProject6
             base.Close();
         }
 
-        private void saveAuthData(string username, string password)
+        private void saveAuthData(string username, string password, string addr, string dbname)
         {
             string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"CourseProject6");
             Directory.CreateDirectory(dir);
             dir = Path.Combine("verysecretdata.dat");
-            string str = $"{username}\n{password}";
+            string str = $"{username}\n{password}\n{addr}\n{dbname}";
             byte[] bytes = Encoding.UTF8.GetBytes(str);
 
             byte[] protectedBytes = ProtectedData.Protect(bytes, optionalEntropy: null, scope: DataProtectionScope.CurrentUser);
@@ -59,7 +60,7 @@ namespace CourseProject6
 
             string payload = Encoding.UTF8.GetString(bytes);
             string[] parts = payload.Split('\n');
-            if (parts.Length < 2)
+            if (parts.Length < 4)
                 return null;
             return parts;
         }
@@ -70,19 +71,26 @@ namespace CourseProject6
             {
                 textUsername.Text = d[0];
                 textPassword.Text = d[1];
+                addrServer.Text = d[2];
+                databaseName.Text = d[3];
             }
             base.ShowDialog();
 
             if (!auth) return null;
 
-            string[] arr = new string[2];
+            string[] arr = new string[4];
             arr[0] = textUsername.Text;
             arr[1] = textPassword.Text;
+            arr[2] = addrServer.Text;
+            arr[3] = databaseName.Text;
 
             if(checkBox1.Checked)
             {
-                if (d == null || arr[0] != d[0] || arr[1] != d[1])
-                    saveAuthData(arr[0], arr[1]);
+                bool newData = false;
+                for(int i = 0; d != null && i < arr.Length; ++i)
+                    if (d[i] != arr[i]) { newData = true; break; }
+                if (d == null || newData)
+                    saveAuthData(arr[0], arr[1], arr[2], arr[3]);
             }
 
             return arr;
