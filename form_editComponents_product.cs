@@ -60,7 +60,7 @@ namespace CourseProject6
             this.product_componentsBindingSource.EndEdit();
             this.tableAdapterManager.UpdateAll(this.warehouseDataSet);
         }
-
+        bool IsEmpty(object val) => val == null || val == DBNull.Value || string.IsNullOrWhiteSpace(val.ToString());
         private void form_editComponents_product_Load(object sender, EventArgs e)
         {
             // TODO: данная строка кода позволяет загрузить данные в таблицу "warehouseDataSet.Product_components". При необходимости она может быть перемещена или удалена.
@@ -73,12 +73,12 @@ namespace CourseProject6
                 product_componentsDataGridView.Rows[pos].Selected = true;
                 product_componentsDataGridView.FirstDisplayedScrollingRowIndex = pos; // прокручивает таблицу к строке
             }
+
+            
         }
 
         void validateAllRows()
         {
-            bool IsEmpty(object val) => val == null || val == DBNull.Value || string.IsNullOrWhiteSpace(val.ToString());
-
             for (int i = product_componentsDataGridView.Rows.Count - 1; i >= 0; --i)
             {
                 var row = product_componentsDataGridView.Rows[i];
@@ -148,6 +148,25 @@ namespace CourseProject6
                         row.Cells[10].Value = type;
                     } break;
             }
+        }
+
+        private void product_componentsDataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex != 10 || e.RowIndex < 0) return;
+
+            var row = product_componentsDataGridView.Rows[e.RowIndex];
+            int idx = 0;
+            if (!IsEmpty(row.Cells[9].Value)) int.TryParse(row.Cells[9].Value.ToString(), out idx);
+            string str = "";
+
+            foreach (var p in PRINTOUT_dict)
+                if ((idx & p.Key) != 0)
+                {
+                    if (str.Count() > 0) str += ", ";
+                    str += p.Value;
+                }
+
+            row.Cells[10].Value = str;
         }
     }
 }
